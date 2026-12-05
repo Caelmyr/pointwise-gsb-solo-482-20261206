@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keel Table</title><link rel="stylesheet" href="table.css"><script type="module" src="src/app.mjs"></script>
+</head>
+<body>
+<header class="mast"><div class="brand"><span aria-hidden="true">◒</span> Keel Table</div><div class="actions"><button id="save">Save bench</button><button id="reopen">Reopen saved bench</button><button id="file">Export bench file</button><label class="file" for="open">Open bench file</label><input id="open" type="file" accept=".json,application/json"></div></header>
+<main>
+<div class="intro"><h1>Floating balance</h1><p>Fit the boxes on their vertical rails. Use the heel stops to see which way the hull responds.</p></div>
+<div class="layout">
+<section class="work"><h2>Tank view</h2><canvas id="live" width="650" height="365" role="img" aria-label="Hull cross section with waterline and fitted masses"></canvas>
+<div class="metrics"><div><small>Dry weight</small><b id="weight"></b></div><div><small>Draft</small><b id="draft"></b></div><div><small>Dry GM</small><b id="gm"></b></div><div><small>Heel torque</small><b id="torque"></b></div></div>
+<div class="caption"><span id="direction"></span><span id="rating"></span></div>
+<div class="actions"><button id="picture">Export waterline PNG</button><button id="csv">Export bench CSV</button></div></section>
+<section class="controls"><h2>Fitting jig</h2><label for="mount">Mounting cradle</label><select id="mount"><option value="high">High cradle</option><option value="low">Low cradle</option></select><button id="remount">Remount cargo</button><p id="configuration" class="read"></p>
+<div class="control-actions"><button data-action="heavy">Lower heavy box</button><button data-action="light">Lower light box</button><button data-action="plug">Fit bottom plug</button></div>
+<h3>Small heel test</h3><div class="control-actions"><button data-action="port">Heel port</button><button data-action="upright">Set upright</button><button data-action="starboard">Heel starboard</button></div><p id="status" role="status"></p></section>
+<section><h2>Bench readings</h2><div class="table-frame"><table><thead><tr><th>Step</th><th>Action</th><th>Draft</th><th>GM</th><th>Response</th></tr></thead><tbody id="operations"></tbody></table></div></section>
+<section><h2>Tray station</h2><p class="receipt-id" id="dock-id"></p><label for="tray">Independent tray</label><select id="tray"><option value="narrow">Narrow tray</option><option value="wide">Wide tray</option><option value="unread">Covered level mark</option><option value="empty">Dry tray</option></select><div class="actions"><button id="dock">Dock tray</button><button id="read">Read next mark</button><button id="receipt">Export tray CSV</button></div><p id="tray-status" class="read"></p><p id="rigid"></p><div class="table-frame"><table><thead><tr><th>Order</th><th>Tray</th><th>Mark</th><th>Value</th></tr></thead><tbody id="readings"></tbody></table></div></section>
+</div></main>
+</body></html>
