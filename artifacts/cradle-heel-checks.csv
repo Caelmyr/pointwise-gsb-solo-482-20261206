@@ -1,0 +1,7 @@
+cradle,test,angle,weight,moment,draft,kg,kb,bm,gm,torque,direction
+high,port,-0.05,32,68,2,2.125,1,0.666666667,-0.458333333,-0.733333333,falling
+high,upright,0,32,68,2,2.125,1,0.666666667,-0.458333333,0,neutral
+high,starboard,0.05,32,68,2,2.125,1,0.666666667,-0.458333333,0.733333333,falling
+low,port,-0.05,32,38,2,1.1875,1,0.666666667,0.479166667,0.766666667,returning
+low,upright,0,32,38,2,1.1875,1,0.666666667,0.479166667,0,neutral
+low,starboard,0.05,32,38,2,1.1875,1,0.666666667,0.479166667,-0.766666667,returning

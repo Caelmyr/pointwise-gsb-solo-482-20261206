@@ -1,0 +1,5 @@
+ship,order,tray,mark,value
+fixed-dry-ship-482-220,1,WT-018,length,2
+fixed-dry-ship-482-220,2,WT-018,beam,4
+fixed-dry-ship-482-220,3,WT-018,bottom,1.25
+fixed-dry-ship-482-220,4,WT-018,depth,0.5

@@ -1,0 +1,35 @@
+{
+  "version": "keel-table/bench/v2",
+  "origin": "high",
+  "id": "fixed-dry-ship-482",
+  "events": [
+    [
+      "heavy"
+    ],
+    [
+      "light"
+    ],
+    [
+      "heavy"
+    ],
+    [
+      "light"
+    ],
+    [
+      "dock",
+      "unread"
+    ],
+    [
+      "read"
+    ],
+    [
+      "read"
+    ],
+    [
+      "read"
+    ],
+    [
+      "read"
+    ]
+  ]
+}

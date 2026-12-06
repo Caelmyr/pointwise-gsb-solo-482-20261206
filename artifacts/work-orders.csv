@@ -1,0 +1,4 @@
+id,heavyDetent,lightDetent,plugs,moves,sequence,draft,gm,weight,kg,kb,bm,sameReadingLayout
+WO-A,2,2,0,4,heavy>heavy>light>light,2,0.291666667,32,1.375,1,0.666666667,H3L1P0
+WO-B,2,1,1,4,heavy>heavy>light>plug,2.25,0.328703704,36,1.388888889,1.125,0.592592593,H3L0P1
+WO-C,2,0,2,4,heavy>heavy>plug>plug,2.5,0.383333333,40,1.4,1.25,0.533333333,

@@ -32,6 +32,9 @@ button:focus-visible,select:focus-visible,.file:focus-visible{outline:3px solid 
 .caption{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:8px 0 13px}
 .read{font-variant-numeric:tabular-nums;margin:12px 0}
 .receipt-id{overflow-wrap:anywhere;font-family:monospace;font-size:12px}
+#orders-note,#adopt-status,#checkpoint,#verdict{font-size:13px}
+#order-rows td{font-variant-numeric:tabular-nums}
+#verdict{font-weight:620}
 .table-frame{max-height:260px;overflow:auto}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th{text-align:left;background:#e1ece4;position:sticky;top:0}

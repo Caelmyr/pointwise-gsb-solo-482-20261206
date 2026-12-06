@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keel Table — shift 482 handoff</title><style>
+:root{font-family:system-ui,sans-serif;color:#163d44;background:#dce6df;line-height:1.45}
+main{max-width:1080px;margin:auto;padding:28px 20px 60px}
+section{background:#f5f8f1;border:1px solid #a9c1b8;border-radius:12px;padding:18px 20px;margin:14px 0}
+h1{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.03em;margin:.2em 0}
+h2{font-size:18px;margin:0 0 10px}table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+td,th{border:1px solid #ccd9cf;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#e1ece4}code{background:#e2ece3;padding:1px 5px;border-radius:4px}
+.badge{display:inline-block;padding:8px 13px;border-radius:8px;font-weight:700}
+.pass{background:#d7ecdc}.fail{background:#f3d7d7}.pending{background:#f1e6cd}
+small{color:#476765}ul{margin:6px 0;padding-left:20px}li{margin:3px 0}</style></head><body><main>
+<h1>Keel Table handoff — shift 482</h1>
+<p><small>Density and g normalized; square barge length = beam = 4; box-shaped center of buoyancy at half draft; transverse waterplane second moment L·B³/12; restoring torques keep their sign. Start the bench with <code>python3 -m http.server 8000</code> at the project root.</small></p>
+
+<section><h2>1. Legacy cradles — same barge, same heavy/light boxes, disturbance on both sides</h2>
+<table><thead><tr><th>Cradle</th><th>Test</th><th>Angle (rad)</th><th>Draft</th><th>GM</th><th>Signed torque</th><th>Response</th></tr></thead><tbody><tr><td>high</td><td>port</td><td>-0.05</td>
+<td>2</td><td>-0.458333</td><td>-0.733333</td><td>falling</td></tr><tr><td>high</td><td>upright</td><td>0</td>
+<td>2</td><td>-0.458333</td><td>0</td><td>neutral</td></tr><tr><td>high</td><td>starboard</td><td>0.05</td>
+<td>2</td><td>-0.458333</td><td>0.733333</td><td>falling</td></tr><tr><td>low</td><td>port</td><td>-0.05</td>
+<td>2</td><td>0.479167</td><td>0.766667</td><td>returning</td></tr><tr><td>low</td><td>upright</td><td>0</td>
+<td>2</td><td>0.479167</td><td>0</td><td>neutral</td></tr><tr><td>low</td><td>starboard</td><td>0.05</td>
+<td>2</td><td>0.479167</td><td>-0.766667</td><td>returning</td></tr></tbody></table>
+<p>The high cradle has negative GM <code>-0.458333</code>: a same-sense small-angle disturbance grows — it heels <b>along with</b> the push on either side (<code>falling</code>). The low cradle has positive GM <code>0.479167</code> and <b>returns on its own</b> from either side (<code>returning</code>). Both displace the same weight at the same draft, so the original upright waterline card is identical and still derivable.</p></section>
+
+<section><h2>2. Dry-dock work orders — non-dominated tickets from the pristine high cradle</h2>
+<p>29 reachable fittings enumerated under the quota (max 4 fitting moves, draft ≤ 2.5, dry GM ≥ 0.1; heel tests are free). 5 real layouts survive on 3 distinct reading points; 9 other compliant fittings were rejected as dominated and 15 fail the marks outright. No adopted ticket can be replaced by another compliant fitting that is shallower/equal and stiffer/equal with one strict gain.</p>
+<table><thead><tr><th>Ticket</th><th>Real fitting</th><th>Rail sequence</th><th>Moves</th><th>Draft</th><th>Dry GM</th><th>Separate layout with the same reading</th></tr></thead><tbody>
+<tr><td><b>WO-A</b><br><small>Shallowest draft, rail moves only</small></td>
+<td>H2 @ 1 · L2 @ 1 · plugs 0</td>
+<td>heavy → heavy → light → light</td><td>4/4</td>
+<td>2</td><td>0.291667</td>
+<td>H3 @ 0.5 · L1 @ 2 · plugs 0</td></tr>
+<tr><td><b>WO-B</b><br><small>One solid plug, middle trade</small></td>
+<td>H2 @ 1 · L1 @ 2 · plugs 1</td>
+<td>heavy → heavy → light → plug</td><td>4/4</td>
+<td>2.25</td><td>0.328704</td>
+<td>H3 @ 0.5 · L0 @ 3 · plugs 1</td></tr>
+<tr><td><b>WO-C</b><br><small>Two solid plugs, largest GM margin</small></td>
+<td>H2 @ 1 · L0 @ 3 · plugs 2</td>
+<td>heavy → heavy → plug → plug</td><td>4/4</td>
+<td>2.5</td><td>0.383333</td>
+<td>none</td></tr></tbody></table>
+<p>WO-A and WO-B each have a twin layout producing the identical (draft, GM) reading through a different physical arrangement; both real layouts are named above. The cost of each ticket is its fitting moves: WO-A 4, WO-B 4, WO-C 4; shallower draft trades against measured transverse stability margin from left to right.</p></section>
+
+<section><h2>3. Adopted ticket and half-way checkpoint</h2>
+<p>The operator adopted <b>WO-A</b> (<code>H2L2P0</code>, rail moves only, shallowest draft) and physically fitted it one detent at a time from the high cradle. Half-way state was saved to <code>artifacts/checkpoint-halfway.json</code>, reopened, verified and then completed.</p>
+<ul>
+<li>Half-way: heavy detent 1 @ height 2, light detent 1 @ height 2, solid plugs 0, moves spent 2, remaining 2, free plug sockets 2.</li>
+<li>Sealed fitting: heavy detent 2 @ height 1, light detent 2 @ height 1, plugs 0, moves 4/4.</li>
+<li>Load: weight 32, vertical moment 44, draft 2, KG 1.375, KB 1, BM 0.666667, dry GM 0.291667.</li>
+<li>Witness docket: <code>fixed-dry-ship-482-220</code>; full session <code>artifacts/adopted-wo-a-full.json</code> reopens in the browser bench.</li></ul></section>
+
+<section><h2>4. Two independent receiving certificates against the fixed sealed dry ship</h2>
+<p>The same sealed witness was docked separately in each tray; each tray was fully read mark-by-mark with a save/reopen/continue after two marks (<code>artifacts/checkpoint-receiving-*.json</code>). Rigid GM treats the liquid as a frozen mass first; the open free surface then subtracts L·B³/12 divided by current total weight. Gate: corrected GM ≥ 0.125.</p>
+<table><thead><tr><th>Tray</th><th>Serial</th><th>Original ruler (L × B × bottom × depth)</th><th>Liquid mass / center</th><th>Rigid GM</th><th>Free-surface correction</th><th>Corrected GM</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Narrow tray</td><td>NT-042</td><td>2 × 2 × 1 × 1</td><td>4 / 1.5</td><td>0.328704</td><td>0.037037</td><td><b>0.291667</b></td><td><span class="badge pass">ACCEPT</span></td></tr>
+<tr><td>Wide tray</td><td>WT-018</td><td>2 × 4 × 1.25 × 0.5</td><td>4 / 1.5</td><td>0.328704</td><td>0.296296</td><td><b>0.032407</b></td><td><span class="badge fail">REJECT</span></td></tr>
+</tbody></table>
+<p>Both trays hold equal liquid mass and give the same rigid GM, but the wide tray's larger beam cubed drives a much bigger free-surface loss. Standalone certificates: <code>artifacts/receipt-NT-042.html</code> and <code>artifacts/receipt-WT-018.html</code>. Changing ship, changing tray or an unfinished read never reuses an old signature — every dock starts a fresh unsigned reading.</p>
+<p><span class="badge pending">PENDING</span> covered level mark (<code>NT-051</code>): Liquid depth mark is covered; corrected GM stays open. Evidence: <code>artifacts/branch-covered-pending.json</code>.<br>
+<span class="badge pass">NO FREE SURFACE</span> dry tray (<code>WT-022</code>) reads depth zero: correction = 0, corrected GM 0.291667. Evidence: <code>artifacts/branch-dry-no-free-surface.json</code>.</p></section>
+
+<section><h2>Artifact index</h2><ul>
+<li><code>artifacts/cradle-heel-checks.csv</code> — both cradles, both-side signed disturbances</li>
+<li><code>artifacts/work-orders.csv</code>, <code>artifacts/rejected-dominated.csv</code> — ticket frontier and rejected fittings</li>
+<li><code>artifacts/checkpoint-halfway.json</code>, <code>artifacts/adopted-wo-a-full.json</code>, <code>artifacts/adopted-wo-a-bench.csv</code></li>
+<li><code>artifacts/checkpoint-receiving-narrow.json</code>, <code>artifacts/checkpoint-receiving-wide.json</code></li>
+<li><code>artifacts/receipt-NT-042.html</code> / <code>.csv</code>, <code>artifacts/receipt-WT-018.html</code> / <code>.csv</code></li>
+<li><code>artifacts/branch-covered-pending.json</code>, <code>artifacts/branch-dry-no-free-surface.json</code></li></ul></section>
+</main></body></html>

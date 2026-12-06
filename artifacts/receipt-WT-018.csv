@@ -1,0 +1,13 @@
+ship,fixed-dry-ship-482-220
+traySerial,WT-018
+trayLabel,Wide tray
+marksRead,4
+status,measured
+liquidMass,4
+liquidCenter,1.5
+rigidGm,0.3287037037037037
+freeSurfaceMoment,10.666666666666666
+freeSurfaceCorrection,0.2962962962962963
+correctedGm,0.03240740740740744
+requiredGm,0.125
+verdict,REJECT
